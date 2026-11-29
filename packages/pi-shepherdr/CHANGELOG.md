@@ -1,5 +1,9 @@
 # @howaboua/pi-shepherdr
 
+## 1.0.7
+
+- Updated the legacy source link to the renamed GitHub repository.
+
 ## 1.0.6
 
 - Breaking: `send` takes `task` to delegate supervised work, or `message` to send a peer message. Use `wait: true` to wait for a task. Removed `assign`.

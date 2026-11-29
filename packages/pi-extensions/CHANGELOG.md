@@ -1,5 +1,11 @@
 # @howaboua/pi-extensions
 
+## 0.0.115
+
+- Bundled updates:
+
+  - **@howaboua/pi-shepherdr**: Updated the legacy source link to the renamed GitHub repository.
+
 ## 0.0.114
 
 - Bundled updates:

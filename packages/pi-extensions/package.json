@@ -1,6 +1,6 @@
 {
   "name": "@howaboua/pi-extensions",
-  "version": "0.0.114",
+  "version": "0.0.115",
   "description": "all Howaboua Pi extensions",
   "type": "module",
   "keywords": [
@@ -20,7 +20,7 @@
     "@howaboua/pi-github-watch": "0.0.10",
     "@howaboua/pi-gpt-switcher": "0.1.7",
     "@howaboua/pi-reactions": "0.0.3",
-    "@howaboua/pi-shepherdr": "1.0.6",
+    "@howaboua/pi-shepherdr": "1.0.7",
     "@howaboua/pi-suggestions": "0.0.4",
     "@howaboua/pi-unicode-charts": "0.1.6"
   },

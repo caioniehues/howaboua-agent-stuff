@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.1.4
+
+- Updated settings links to the renamed GitHub repository.
+
 ## 5.1.3
 
 - Removed Structured mode. VM Code is now the default, and saved Structured settings (`normal`) migrate to VM Code.

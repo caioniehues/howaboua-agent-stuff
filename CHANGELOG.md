@@ -59,16 +59,9 @@ Going forward, package-level changelogs remain the source of truth for each pack
 
 [Full changelog](./packages/pi-chatgpt-sites/CHANGELOG.md)
 
-### @howaboua/pi-codex-conversion — 5.1.3
+### @howaboua/pi-codex-conversion — 5.1.4
 
-- Removed Structured mode. VM Code is now the default, and saved Structured settings (`normal`) migrate to VM Code.
-- Added per-model Default, On and Off controls under `/codex` → General. Off restores Pi's tools and provider behaviour; Selected models scope uses a provider-and-model whitelist. Previously opted-in Responses providers seed compatible models on first activation in Automatic or All; existing model rules take precedence.
-- Fixed nested Code and Notebook tool calls to respect Pi's tool selection, allowlists and guards. Existing sessions retain their selections; older sessions without recorded nested selections regain the default tools. An in-flight Pi tool call can delay an outer yield until it settles.
-- Background shell completions now reach active agents after the current tool batch and wake idle sessions.
-- Partial `apply_patch` failures now report changed paths and unfinished edits. Patch guidance recommends completing related patches before formatting changes their context.
-- VM Code now identifies a missing closing brace in a one-off block and confirms that the cell did not run. Code and Notebook guidance encourages computation and tool orchestration with block-scoped temporary bindings.
-- Fixed cache diagnostics logging in headless sessions without a UI theme.
-- Codex streams now request smaller responses without the echoed tool catalogue, per-item usage attribution or redundant delta fields.
+- Updated settings links to the renamed GitHub repository.
 
 [Full changelog](./packages/pi-codex-conversion/CHANGELOG.md)
 
@@ -93,11 +86,11 @@ Fixed duplicate Guardian reviews of nested PCC tool calls. Custom Code tools sti
 
 [Full changelog](./packages/pi-codex-web-run/CHANGELOG.md)
 
-### @howaboua/pi-extensions — 0.0.114
+### @howaboua/pi-extensions — 0.0.115
 
 - Bundled updates:
 
-  - **@howaboua/pi-reactions**: Added optional per-reaction keyboard shortcuts for the latest finished reply. No keys are bound by default.
+  - **@howaboua/pi-shepherdr**: Updated the legacy source link to the renamed GitHub repository.
 
 [Full changelog](./packages/pi-extensions/CHANGELOG.md)
 
@@ -154,12 +147,9 @@ Fixed duplicate Guardian reviews of nested PCC tool calls. Custom Code tools sti
 
 [Full changelog](./packages/pi-sandbox/CHANGELOG.md)
 
-### @howaboua/pi-shepherdr — 1.0.6
+### @howaboua/pi-shepherdr — 1.0.7
 
-- Breaking: `send` takes `task` to delegate supervised work, or `message` to send a peer message. Use `wait: true` to wait for a task. Removed `assign`.
-- Breaking: `watch` requires `enabled: true` or `false`. Removed `unwatch`.
-- Breaking: `sharing` takes `operation: "attach" | "detach"` and `scope: "context" | "board" | "both"`. Removed the separate `attach` and `detach` actions.
-- Clarified when to use `agents`, `hc` and `herdr-app`.
+- Updated the legacy source link to the renamed GitHub repository.
 
 [Full changelog](./packages/pi-shepherdr/CHANGELOG.md)
 
@@ -223,11 +213,11 @@ Fixed duplicate Guardian reviews of nested PCC tool calls. Custom Code tools sti
 
 [Full changelog](./packages/pi-skills/CHANGELOG.md)
 
-### @howaboua/pi-stuff — 0.0.122
+### @howaboua/pi-stuff — 0.0.123
 
 - Bundled updates:
 
-  - **@howaboua/pi-reactions**: Added optional per-reaction keyboard shortcuts for the latest finished reply. No keys are bound by default.
+  - **@howaboua/pi-shepherdr**: Updated the legacy source link to the renamed GitHub repository.
 
 [Full changelog](./packages/pi-stuff/CHANGELOG.md)
 
