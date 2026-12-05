@@ -31,7 +31,7 @@ await tools.skills(
 );
 ```
 
-Better Skills uses Pi's loaded catalog, but excludes `~/.agents/skills/`. Skills from a trusted project's `.agents/skills/` appear under Session alongside its `.pi/skills/`.
+Better Skills uses Pi's loaded catalog, including global `~/.agents/skills/`. To hide a skill, exclude it in Pi's skill settings. Skills from a trusted project's `.agents/skills/` appear under Session alongside its `.pi/skills/`.
 
 When Pi has no loaded skills, including in `--no-skills` sessions, the tool falls back to Pi's global `skills/` directory and trusted project skills. Project skills win over same-named global skills. Skill reads include absolute package paths for references, scripts, and assets.
 

@@ -236,13 +236,10 @@ export function discoverVisibleSkills({
 		"skills",
 	);
 	if (loadedSkills.length > 0) {
+		// Pi's catalog already applies the user's skill settings, so it is shown as loaded.
 		return sortSkills(
 			loadedSkills
-				.filter(
-					(skill) =>
-						!skill.disableModelInvocation &&
-						!isWithin(userAgentsRoot, resolve(skill.filePath)),
-				)
+				.filter((skill) => !skill.disableModelInvocation)
 				.map((skill) => catalogLoadedSkill(skill, globalRoot, sessionRoot)),
 		);
 	}
