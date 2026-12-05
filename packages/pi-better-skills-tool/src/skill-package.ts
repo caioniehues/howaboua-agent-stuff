@@ -138,13 +138,20 @@ function formatSkillPaths(skill: CatalogSkill): string {
 }
 
 function referenceFiles(skill: CatalogSkill): string[] {
-	const root = resolve(skill.directory, "references");
 	return packageFiles(skill).filter(
 		(path) =>
-			isWithin(root, path) &&
+			path !== skill.path &&
 			path.toLowerCase().endsWith(".md") &&
 			statSync(path).isFile(),
 	);
+}
+
+function markdownName(base: string, path: string): string {
+	return relative(base, path).replaceAll(sep, "/").replace(/\.md$/i, "");
+}
+
+function qualifiedReference({ skill, path }: ReferenceSelection): string {
+	return `${skill.name}/${markdownName(skill.directory, path)}`;
 }
 
 function referencesForSkill(
@@ -154,12 +161,18 @@ function referencesForSkill(
 	const existing = catalog.get(skill);
 	if (existing) return existing;
 	const root = resolve(skill.directory, "references");
+	const files = referenceFiles(skill);
+	// references/ files keep their short names; other Markdown files use their path from the skill root.
 	const available = new Map(
-		referenceFiles(skill).map((path) => [
-			relative(root, path).replaceAll(sep, "/").replace(/\.md$/i, ""),
-			path,
-		]),
+		files
+			.filter((path) => isWithin(root, path))
+			.map((path) => [markdownName(root, path), path]),
 	);
+	for (const path of files) {
+		const name = markdownName(skill.directory, path);
+		if (!isWithin(root, path) && !available.has(name))
+			available.set(name, path);
+	}
 	catalog.set(skill, available);
 	return available;
 }
@@ -208,6 +221,14 @@ function resolveExplicitSelection(
 				unknownReferenceForSkill(requestedReference, skill)
 			);
 		}
+		if (normalized.toLowerCase().startsWith(`${skill.name}/`)) {
+			const reference = findReference(
+				skill,
+				normalized.slice(skill.name.length + 1),
+				catalog,
+			);
+			if (reference) return reference;
+		}
 	}
 	if (!isAbsolute(name)) return undefined;
 	const requestedPath = resolve(name);
@@ -253,10 +274,7 @@ function resolveAdditionalSelection(
 	if (references.length > 1) {
 		throw new Error(
 			`Ambiguous reference "${name}". Use one of: ${references
-				.map(
-					(reference) =>
-						`${reference.skill.name}/references/${reference.reference}`,
-				)
+				.map(qualifiedReference)
 				.join(", ")}`,
 		);
 	}
@@ -319,7 +337,7 @@ function formatSelections(selections: ReadSelection[]): SkillReadOutput {
 					? skill.name
 					: referencesOnly && oneSkill
 						? selection.reference
-						: `${skill.name}/references/${selection.reference}`;
+						: qualifiedReference(selection);
 			result.output += `--- ${label} ---\n`;
 		}
 		const start = Buffer.byteLength(result.output);
